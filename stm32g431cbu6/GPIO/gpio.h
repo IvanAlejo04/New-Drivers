@@ -14,7 +14,7 @@
  00: Input mode
  01: General purpose output mode
  10: Alternate function mode
- 11: Analog mode (reset state)  
+ 11: Analog mode (reset state)
  */
 typedef enum {
 
@@ -29,5 +29,10 @@ typedef enum {
 typedef enum {
 	LOW = 0, HIGH = 1
 } GPIO_Pin_State;
+
+int gpio_clk_init(GPIO_TypeDef *g); // always enable the clock first for us to be able to configure the peripheral
+int gpio_pin_init(GPIO_TypeDef *GPIO, uint8_t PIN, GPIO_Mode M); // init the pin only the pin
+int gpio_pin_write(GPIO_TypeDef *GPIO, uint8_t PIN, GPIO_Pin_State STATE); // tell the pin to be high or low
+int gpio_pin_toggle(GPIO_TypeDef *GPIO, uint8_t PIN); // toggles the pin
 
 #endif /* INC_GPIO_H_ */
